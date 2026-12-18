@@ -387,6 +387,17 @@
       .catch(function (e) { msg("This panel works with the Annual Sales Report only. (" + e.message + ")"); });
   }
 
+  // v1.2: mark this workbook so the panel opens by itself every time the file opens
+  // (needs TaskpaneId Office.AutoShowTaskpaneWithDocument in the manifest).
+  function autoOpen() {
+    try {
+      var st = Office.context.document.settings;
+      if (st.get("Office.AutoShowTaskpaneWithDocument") === true) return;
+      st.set("Office.AutoShowTaskpaneWithDocument", true);
+      st.saveAsync(function () {});
+    } catch (e) { /* not supported: ignore */ }
+  }
+
   Office.onReady(function (info) {
     if (info.host !== Office.HostType.Excel) { msg("Open this in Excel."); return; }
     $("tab-states").onclick = function () { showTab("states"); };
@@ -399,7 +410,7 @@
     $("btn-reload").onclick = loadAll;
     drawChips(); wireMap();
     fetch("postcodes.json").then(function (r) { return r.json(); }).then(function (j) { PC = j; return loadAll(); })
-      .then(function () { watchBackToMap(); watchDashboard(); showTab("map"); })
+      .then(function () { watchBackToMap(); watchDashboard(); showTab("map"); autoOpen(); })
       .catch(function (e) { msg("Couldn't load the postcode list: " + e.message); });
   });
 })();
