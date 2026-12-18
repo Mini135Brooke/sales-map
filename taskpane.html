@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales map</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+<div id="app">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-states" aria-selected="false">States filter</button>
+    <button type="button" role="tab" id="tab-map" aria-selected="true">Customer map</button>
+  </div>
+
+  <div id="msg" class="msg" hidden></div>
+
+  <!-- States filter -->
+  <section id="view-states" hidden>
+    <p class="hint">Click a state to add or remove it. The Dashboard updates straight away.</p>
+    <div class="mapbox" id="pick-box">
+      <svg id="pick-svg" viewBox="60 90 3900 3360" role="img" aria-label="Map of Australia. Click states to filter the dashboard."></svg>
+      <div id="pick-labels"></div>
+    </div>
+    <div class="row">
+      <button type="button" class="btn" id="btn-all">All states</button>
+      <button type="button" class="btn" id="btn-home" hidden>My states</button>
+    </div>
+    <div class="switches">
+      <label class="sw"><input type="checkbox" id="sw-nz"><span class="track"></span>New Zealand</label>
+      <label class="sw"><input type="checkbox" id="sw-other"><span class="track"></span>Other (no state in Exo)</label>
+      <label class="sw"><input type="checkbox" id="sw-ws"><span class="track"></span>Include wholesalers</label>
+    </div>
+  </section>
+
+  <!-- Customer map -->
+  <section id="view-map">
+    <div class="chips" id="chips"></div>
+    <div class="count" id="count"></div>
+    <div class="mapbox map" id="map-box">
+      <svg id="map-svg" aria-hidden="true"><g id="map-g"></g></svg>
+      <div id="bubbles"></div>
+      <div class="zoom">
+        <button type="button" id="z-in" aria-label="Zoom in">+</button>
+        <button type="button" id="z-out" aria-label="Zoom out">&#8722;</button>
+        <button type="button" id="z-fit" aria-label="Fit to ticked states">&#9635;</button>
+      </div>
+    </div>
+    <div id="side"></div>
+    <div class="foot">
+      <button type="button" class="link" id="btn-reload">Reload customers</button>
+      <span id="nolocation"></span>
+    </div>
+  </section>
+</div>
+<script src="states.js"></script>
+<script src="taskpane.js"></script>
+</body>
+</html>
